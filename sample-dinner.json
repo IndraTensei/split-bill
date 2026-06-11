@@ -1,0 +1,34 @@
+{
+  "currency": "$",
+  "tip_percent": 18,
+  "tax_percent": 8.5,
+  "shared_items": [
+    {"description": "Garlic Bread", "amount": 8.99},
+    {"description": "Bottle of Wine", "amount": 32.00}
+  ],
+  "people": [
+    {
+      "name": "Alice",
+      "items": [
+        {"description": "Margherita Pizza", "amount": 16.99},
+        {"description": "Caesar Salad", "amount": 12.50},
+        {"description": "Sparkling Water", "amount": 3.50}
+      ]
+    },
+    {
+      "name": "Bob",
+      "items": [
+        {"description": "Ribeye Steak", "amount": 28.99},
+        {"description": "Craft Beer", "amount": 7.00}
+      ]
+    },
+    {
+      "name": "Charlie",
+      "items": [
+        {"description": "Veggie Burger", "amount": 14.99},
+        {"description": "Sweet Potato Fries", "amount": 6.50},
+        {"description": "Iced Tea", "amount": 3.00}
+      ]
+    }
+  ]
+}
