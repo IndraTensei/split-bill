@@ -1,22 +1,25 @@
-# 🧮 Split-Bill — Fair & Square!
+# Split-Bill -- Fair and Square!
 
-**The fun, fair, and fabulous way to split any bill!**
+**The fair and simple way to split any bill!**
 
-Tired of the awkward "who owes what" math after dinner with friends? Split-Bill is a beautiful CLI tool that handles restaurant bill splitting with ease — including tips, tax, shared items, and per-person breakdowns. No more calculator fumbling at the table!
+Tired of the awkward "who owes what" math after dinner with friends? Split-Bill is a clean CLI tool that handles restaurant bill splitting with ease -- including tips, tax, shared items, discounts, and per-person breakdowns. No more calculator fumbling at the table!
 
-## ✨ Features
+## Features
 
-- **🎯 Quick Split** — Divide a total evenly among N people in one command
-- **📦 Shared Items** — Appetizers, bottles of wine, or group desserts split evenly
-- **🍽️ Individual Items** — Each person's orders tracked separately
-- **💰 Tip & Tax** — Configurable tip and tax percentages
-- **🌍 Multi-Currency** — Supports $, €, £, ¥, ₹, and more
-- **📋 JSON Input** — Load complex bills from a JSON file
-- **🤖 Interactive Mode** — Guided prompts walk you through everything
-- **📤 JSON Output** — Machine-readable output for scripting
-- **🎨 Beautiful Terminal UI** — Box-drawing characters and emoji for a delightful experience
+- **Quick Split** -- Divide a total evenly among N people in one command
+- **Shared Items** -- Appetizers, bottles of wine, or group desserts split evenly
+- **Individual Items** -- Each person's orders tracked separately
+- **Discounts** -- Apply fixed amount or percentage discounts before tip/tax
+- **Tip and Tax** -- Configurable tip and tax percentages
+- **Multi-Currency** -- Supports $, EUR, GBP, YEN, INR, and more
+- **JSON Input** -- Load complex bills from a JSON file
+- **Interactive Mode** -- Guided prompts walk you through everything
+- **JSON Output** -- Machine-readable output for scripting
+- **CSV Export** -- Export bill breakdown to CSV for record-keeping
+- **Rounding** -- Round final amounts to avoid small change issues
+- **Clean Terminal UI** -- Box-drawing characters for a clear display
 
-## 🚀 Installation
+## Installation
 
 ```bash
 # Clone the repo
@@ -32,10 +35,11 @@ sudo ln -s "$(pwd)/split_bill.py" /usr/local/bin/split-bill
 
 **Requirements:** Python 3.7+ (no external dependencies!)
 
-## 📖 Usage
+## Usage
 
 ### Quick Split
-The fastest way to split a bill — just provide the total and number of people:
+
+The fastest way to split a bill -- just provide the total and number of people:
 
 ```bash
 # Split $120 among 4 people (18% tip, 0% tax)
@@ -46,40 +50,27 @@ split-bill --quick-split 250.50 --people-count 3 --names "Alice,Bob,Charlie"
 
 # With tip and tax
 split-bill --quick-split 120 --people-count 4 --tip 20 --tax 8.5
+
+# With discount
+split-bill --quick-split 120 --people-count 4 --discount-amount 10
+
+# With discount percentage
+split-bill --quick-split 120 --people-count 4 --discount-percent 15
+
+# Round amounts to avoid small change
+split-bill --quick-split 120 --people-count 4 --round
 ```
 
 ### Interactive Mode
+
 No arguments? No problem! Split-Bill guides you through every step:
 
 ```bash
 split-bill
 ```
 
-```
-🧮 Welcome to Split-Bill Interactive Mode!
-────────────────────────────────────────
-Currency symbol [$]: $
-Tip percentage [18]: 20
-Tax percentage [8.5]: 8.5
-
-📦 Any shared items? (e.g., appetizers, bottle of wine)
-   Enter 'done' when finished.
-   Item description (or 'done'): Garlic Bread
-   Amount for 'Garlic Bread': 8.99
-   ✅ Added: Garlic Bread — $8.99
-   Item description (or 'done'): done
-
-👥 Add people and their orders!
-   Person's name (or 'done'): Alice
-   Adding items for Alice (enter 'done' when finished):
-     Item description (or 'done'): Margherita Pizza
-     Amount for 'Margherita Pizza': 16.99
-     ✅ Added: Margherita Pizza — $16.99
-     Item description (or 'done'): done
-   👤 Alice added with 1 item(s).
-```
-
 ### JSON File Mode
+
 For complex bills, create a JSON file and load it:
 
 ```bash
@@ -88,20 +79,29 @@ split-bill --sample > dinner.json
 
 # Edit dinner.json with your actual bill, then:
 split-bill --file dinner.json
+
+# Apply discount from CLI
+split-bill --file dinner.json --discount-percent 10
+
+# Export to CSV
+split-bill --file dinner.json --csv output.csv
 ```
 
 ### JSON Output (for scripting)
+
 ```bash
 split-bill --file dinner.json --json
 ```
 
-## 📄 JSON Bill Format
+## JSON Bill Format
 
 ```json
 {
   "currency": "$",
   "tip_percent": 18,
   "tax_percent": 8.5,
+  "discount_amount": 10.0,
+  "discount_percent": 0.0,
   "shared_items": [
     {"description": "Garlic Bread", "amount": 8.99},
     {"description": "Bottle of Wine", "amount": 32.00}
@@ -113,78 +113,63 @@ split-bill --file dinner.json --json
         {"description": "Margherita Pizza", "amount": 16.99},
         {"description": "Caesar Salad", "amount": 12.50}
       ]
-    },
-    {
-      "name": "Bob",
-      "items": [
-        {"description": "Ribeye Steak", "amount": 28.99},
-        {"description": "Craft Beer", "amount": 7.00}
-      ]
     }
   ]
 }
 ```
 
-## 🖥️ Sample Output
+## Sample Output
 
 ```
-╔══════════════════════════════════════════════════════╗
-║        🧮  SPLIT-BILL — Fair & Square!              ║
-╠══════════════════════════════════════════════════════╣
-║ 📦 Shared Items (split evenly):                      ║
-║    • Garlic Bread: $8.99                             ║
-║    • Bottle of Wine: $32.00                          ║
-║    Shared subtotal: $40.99                           ║
-║    Per person (3): $13.66                            ║
-╠══════════════════════════════════════════════════════╣
-║ 👤 Alice                                             ║
-║                                                      ║
-║    🍽  Margherita Pizza: $16.99                      ║
-║    🍽  Caesar Salad: $12.50                          ║
-║    🍽  Sparkling Water: $3.50                        ║
-║    Items total: $32.99                               ║
-║    Shared portion: $13.66                            ║
-║    Subtotal: $46.65                                  ║
-║    Tax (8.5%): $3.97                                 ║
-║    Tip (18%): $8.40                                  ║
-║    ─────────────────────────────                     ║
-║    💰 TOTAL: $59.02                                  ║
-╠══════════════════════════════════════════════════════╣
-║ 👤 Bob                                               ║
-║                                                      ║
-║    🍽  Ribeye Steak: $28.99                          ║
-║    🍽  Craft Beer: $7.00                             ║
-║    Items total: $35.99                               ║
-║    Shared portion: $13.66                            ║
-║    Subtotal: $49.65                                  ║
-║    Tax (8.5%): $4.22                                 ║
-║    Tip (18%): $8.94                                  ║
-║    ─────────────────────────────                     ║
-║    💰 TOTAL: $62.81                                  ║
-╠══════════════════════════════════════════════════════╣
-║                              Subtotal: $125.97       ║
-║                         Tax (8.5%): $10.71           ║
-║                          Tip (18%): $22.67           ║
-║ ──────────────────────────────────────────────────── ║
-║                   🎉 GRAND TOTAL: $159.35            ║
-╚══════════════════════════════════════════════════════╝
+====================================================
+              SPLIT-BILL -- Fair & Square!
+====================================================
+ Shared Items (split evenly):
+   * Garlic Bread: $8.99
+   * Bottle of Wine: $32.00
+   Shared subtotal: $40.99
+   Per person (3): $13.66
+====================================================
+ Alice
+ 
+   Margherita Pizza: $16.99
+   Caesar Salad: $12.50
+   Sparkling Water: $3.50
+   Items total: $32.99
+   Shared portion: $13.66
+   Subtotal: $46.65
+   Tax (8.5%): $3.97
+   Tip (18%): $8.40
+   -----------
+   TOTAL: $59.02
+====================================================
+                              Subtotal: $125.97
+                         Tax (8.5%): $10.71
+                          Tip (18%): $22.67
+ ---------------------------------------------------
+                   GRAND TOTAL: $159.35
+====================================================
 ```
 
-## 🛠️ Command Reference
+## Command Reference
 
 | Flag | Description | Default |
 |------|-------------|---------|
-| `--quick-split, -q` | Total amount to split evenly | — |
-| `--people-count, -n` | Number of people | — |
+| `--quick-split, -q` | Total amount to split evenly | -- |
+| `--people-count, -n` | Number of people | -- |
 | `--names` | Comma-separated names | Person 1, 2, ... |
-| `--file, -f` | Load bill from JSON file | — |
+| `--file, -f` | Load bill from JSON file | -- |
 | `--tip, -t` | Tip percentage | 18 |
 | `--tax, -x` | Tax percentage | 0 |
+| `--discount-amount, -d` | Fixed discount amount | 0 |
+| `--discount-percent, -p` | Discount percentage | 0 |
 | `--currency, -c` | Currency symbol | $ |
 | `--json, -j` | Output as JSON | false |
-| `--sample, -s` | Print sample JSON | — |
+| `--csv` | Export to CSV file | -- |
+| `--round, -r` | Round final amounts | false |
+| `--sample, -s` | Print sample JSON | -- |
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Here's how:
 
@@ -195,16 +180,16 @@ Contributions are welcome! Here's how:
 5. Open a Pull Request
 
 Ideas for contributions:
-- Split by percentage (not just evenly)
 - Venmo/PayPal integration
 - Receipt photo OCR import
 - Web interface
-- Export to CSV/PDF
+- Export to PDF
+- Split by custom ratios
 
-## 📜 License
+## License
 
-MIT License — use it, fork it, make it your own!
+MIT License -- use it, fork it, make it your own!
 
 ---
 
-Made with 💸 and good vibes by [IndraTensei](https://github.com/IndraTensei)
+Made with practicality and good intentions by [IndraTensei](https://github.com/IndraTensei)
